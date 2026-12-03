@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Black Russia</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <link rel="stylesheet" href="style.css"> <!-- Убедись, что этот файл существует -->
+</head>
+<body>
+    <!-- Индикатор загрузки -->
+    <div id="loader" class="loader-screen">
+        <div class="loader-circle"></div>
+        <div class="loader-text">ПОДКЛЮЧЕНИЕ К СЕРВЕРУ</div>
+        <div class="loader-percent" id="percent">0%</div>
+        <div class="loader-bar"><div class="loader-bar-fill" id="bar"></div></div>
+    </div>
+
+    <!-- Основной контент -->
+    <div id="main" class="container" style="display:none;">
+
+        <!-- Секция Входа -->
+        <section id="login-section" class="content-section">
+            <div class="logo">
+                <img src="https://imakaevakoza-gif.github.io/br-sbr-evilcorp/logo.png" class="tiger-img">
+                <h1>BLACK <span>RUSSIA</span></h1>
+                <p>♦ ВХОД В АККАУНТ ♦</p>
+            </div>
+
+            <div class="input-group">
+                <div class="icon red" id="iconNick"><img src="https://i.imgur.com/bnPPXDL.png"></div>
+                <div class="field"><label>НИК</label><input type="text" id="nick" placeholder="Введите игровой ник" oninput="onlyEnglish(this); checkNick();"></div>
+            </div>
+
+            <div class="input-group">
+                <div class="icon red" id="iconPass"><img src="https://i.imgur.com/UXRJSYB.png"></div>
+                <div class="field"><label>ПАРОЛЬ</label><input type="password" id="password" placeholder="Введите пароль" oninput="onlyEnglish(this)"></div>
+                <span class="password-toggle-icon" id="iconPassToggle" data-input-id="password">👁️</span>
+            </div>
+
+            <div class="input-group pin-group disabled" id="pinGroup">
+                <div class="icon dark" id="iconPin"><img src="https://i.imgur.com/GLcuyke.png"></div>
+                <div class="field"><label>ПИН-КОД</label><input type="password" id="pin" placeholder="Пин-код отключён" disabled oninput="onlyPin(this)"></div>
+                <label class="pin-check"><span>У МЕНЯ ЕСТЬ<br>ПИН-КОД</span><input type="checkbox" id="hasPin"></label>
+            </div>
+
+            <div class="input-group server-group">
+                <div class="icon green">☰</div>
+                <div class="field"><label>ВЫБОР СЕРВЕРА</label><div class="server-value" id="serverValue">01 | RED</div></div>
+                <span class="arrow" onclick="toggleServerList()">▼</span>
+                <input type="hidden" id="server" value="01 | RED">
+                <div id="server-list" class="server-list"></div>
+            </div>
+
+            <button class="main-btn" onclick="login()">ВОЙТИ В АККАУНТ →</button>
+            <p class="switch-form">Нет аккаунта? <a href="#" onclick="goTo('register'); return false;">Зарегистрироваться</a></p>
+            <p class="switch-form"><a href="#" onclick="goTo('recover'); return false;">Забыли пароль?</a></p>
+        </section>
+
+        <!-- Секция регистрации -->
+        <section id="register-section" class="content-section">
+            <div class="logo">
+                <img src="https://imakaevakoza-gif.github.io/br-sbr-evilcorp/logo.png" class="tiger-img">
+                <h1>BLACK <span>RUSSIA</span></h1>
+                <p>♦ РЕГИСТРАЦИЯ ♦</p>
+            </div>
+
+            <div class="input-group">
+                <div class="icon red" id="iconRegNick"><img src="https://i.imgur.com/bnPPXDL.png"></div>
+                <div class="field"><label>НИК</label><input type="text" id="reg_nick" placeholder="Введите игровой ник" oninput="onlyEnglish(this)"></div>
+            </div>
+
+            <div class="input-group">
+                <div class="icon red" id="iconRegPass"><img src="https://i.imgur.com/UXRJSYB.png"></div>
+                <div class="field"><label>ПАРОЛЬ</label><input type="password" id="reg_password" placeholder="Введите пароль" oninput="onlyEnglish(this)"></div>
+                <span class="password-toggle-icon" id="iconRegPassToggle" data-input-id="reg_password">👁️</span>
+            </div>
+
+            <div class="input-group pin-group disabled" id="regPinGroup">
+                <div class="icon dark" id="iconRegPin"><img src="https://i.imgur.com/GLcuyke.png"></div>
+                <div class="field"><label>ПИН-КОД</label><input type="password" id="reg_pin" placeholder="Пин-код отключён" disabled oninput="onlyPin(this)"></div>
+                <label class="pin-check"><span>У МЕНЯ ЕСТЬ<br>ПИН-КОД</span><input type="checkbox" id="regHasPin"></label>
+            </div>
+
+            <div class="input-group">
+                <div class="icon red" id="iconRegEmail"><img src="https://i.imgur.com/UXRJSYB.png"></div>
+                <div class="field"><label>EMAIL</label><input type="email" id="reg_email" placeholder="Введите Email (необязательно)"></div>
+            </div>
+
+            <div class="input-group">
+                <div class="icon red" id="iconRegRef"><img src="https://i.imgur.com/bnPPXDL.png"></div>
+                <div class="field"><label>ПРИГЛАСИЛ</label><input type="text" id="reg_referrer" placeholder="Ник пригласившего (необязательно)"></div>
+            </div>
+
+            <div class="input-group server-group">
+                <div class="icon green">☰</div>
+                <div class="field"><label>ВЫБОР СЕРВЕРА</label><div class="server-value" id="regServerValue">01 | RED</div></div>
+                <span class="arrow" onclick="toggleServerList('register')">▼</span>
+                <input type="hidden" id="reg_server" value="01 | RED">
+                <div id="reg-server-list" class="server-list"></div>
+            </div>
+
+            <button class="main-btn" onclick="register()">СОЗДАТЬ АККАУНТ →</button>
+            <p class="switch-form">Уже есть аккаунт? <a href="#" onclick="goTo('login'); return false;">Войти</a></p>
+        </section>
+
+        <!-- Секция восстановления пароля -->
+        <section id="recover-section" class="content-section">
+            <div class="logo">
+                <img src="https://imakaevakoza-gif.github.io/br-sbr-evilcorp/logo.png" class="tiger-img">

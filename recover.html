@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Восстановление</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+<div class="logo">
+<img src="https://imakaevakoza-gif.github.io/br-sbr-evilcorp/logo.png" class="tiger-img">
+<h1>BLACK <span>RUSSIA</span></h1>
+<p>♦ ВОССТАНОВЛЕНИЕ АККАУНТА ♦</p>
+</div>
+
+<div class="input-group">
+<div class="icon red" id="iconNick"><img src="https://i.imgur.com/bnPPXDL.png"></div>
+<div class="field"><label>НИК</label><input type="text" id="nick" placeholder="Введите игровой ник" oninput="onlyEnglish(this);checkNick();"></div>
+</div>
+
+<div class="input-group">
+<div class="icon red" id="iconOldPass"><img src="https://i.imgur.com/UXRJSYB.png"></div>
+<div class="field"><label>СТАРЫЙ ПАРОЛЬ</label><input type="password" id="old_password" placeholder="Введите старый пароль" oninput="onlyEnglish(this)"></div>
+</div>
+
+<div class="input-group">
+<div class="icon red" id="iconNewPass"><img src="https://i.imgur.com/UXRJSYB.png"></div>
+<div class="field"><label>НОВЫЙ ПАРОЛЬ</label><input type="password" id="new_password" placeholder="Введите новый пароль" oninput="onlyEnglish(this)"></div>
+</div>
+
+<div class="input-group pin-group disabled" id="pinGroup">
+<div class="icon dark" id="iconPin"><img src="https://i.imgur.com/GLcuyke.png"></div>
+<div class="field"><label>ПИН-КОД</label><input type="text" id="pin" placeholder="Пин-код отключён" disabled oninput="onlyPin(this)"></div>
+<label class="pin-check"><span>У МЕНЯ ЕСТЬ<br>ПИН-КОД</span><input type="checkbox" id="hasPin" onchange="togglePin()"></label>
+</div>
+
+<div class="input-group server-group" onclick="toggleServerList()">
+<div class="icon green">☰</div>
+<div class="field"><label>ВЫБОР СЕРВЕРА</label><div class="server-value" id="serverValue">01 | RED</div></div>
+<span class="arrow">▼</span>
+</div>
+<input type="hidden" id="server" value="01 | RED">
+
+<button class="main-btn" onclick="recover()">ВОССТАНОВИТЬ АККАУНТ →</button>
+<div class="divider">или</div>
+<button class="row-btn" onclick="goTo('index.html')"><span class="row-icon">←</span><span class="row-text">ВЕРНУТЬСЯ К ВХОДУ</span></button>
+
+<div class="links-row">
+<a href="https://forum.blackrussia.online/" target="_blank" class="link-btn red">ФОРУМ</a>
+<a href="https://vk.ru/blackrussia.online" target="_blank" class="link-btn blue">VK</a>
+<a href="https://t.me/br_dev" target="_blank" class="link-btn tg">TG</a>
+</div>
+
+<div class="bottom-links">
+<a href="https://blackrussia.online/donate" target="_blank">ДОНАТ</a>
+<a href="https://blackrussia.online/" target="_blank">О ПРОЕКТЕ</a>
+</div>
+
+<a href="support.html" class="support-link">🆘 СЛУЖБА ПОДДЕРЖКИ</a>
+</div>
+
+<div class="server-dropdown" id="serverDropdown">
+<div class="server-close" onclick="toggleServerList()">✕</div>
+<div class="server-title">ВЫБОР СЕРВЕРА</div>
+<div class="server-option" onclick="selectServer('01 | RED')"><span class="num">01</span> | RED</div>
+<div class="server-option" onclick="selectServer('02 | GREEN')"><span class="num">02</span> | GREEN</div>
+<div class="server-option" onclick="selectServer('03 | BLUE')"><span class="num">03</span> | BLUE</div>
+<div class="server-option" onclick="selectServer('04 | YELLOW')"><span class="num">04</span> | YELLOW</div>
+<div class="server-option" onclick="selectServer('05 | ORANGE')"><span class="num">05</span> | ORANGE</div>
+<div class="server-option" onclick="selectServer('06 | PURPLE')"><span class="num">06</span> | PURPLE</div>
+<div class="server-option" onclick="selectServer('07 | LIME')"><span class="num">07</span> | LIME</div>
+<div class="server-option" onclick="selectServer('08 | PINK')"><span class="num">08</span> | PINK</div>
+<div class="server-option" onclick="selectServer('09 | CHERRY')"><span class="num">09</span> | CHERRY</div>
+<div class="server-option" onclick="selectServer('10 | BLACK')"><span class="num">10</span> | BLACK</div>
+<div class="server-option" onclick="selectServer('11 | INDIGO')"><span class="num">11</span> | INDIGO</div>
+<div class="server-option" onclick="selectServer('12 | WHITE')"><span class="num">12</span> | WHITE</div>
+<div class="server-option" onclick="selectServer('13 | MAGENTA')"><span class="num">13</span> | MAGENTA</div>
+<div class="server-option" onclick="selectServer('14 | CRIMSON')"><span class="num">14</span> | CRIMSON</div>
+<div class="server-option" onclick="selectServer('15 | GOLD')"><span class="num">15</span> | GOLD</div>
+<div class="server-option" onclick="selectServer('16 | AZURE')"><span class="num">16</span> | AZURE</div>
+<div class="server-option" onclick="selectServer('17 | PLATINUM')"><span class="num">17</span> | PLATINUM</div>
+<div class="server-option" onclick="selectServer('18 | AQUA')"><span class="num">18</span> | AQUA</div>
+<div class="server-option" onclick="selectServer('19 | GRAY')"><span class="num">19</span> | GRAY</div>
+<div class="server-option" onclick="selectServer('20 | ICE')"><span class="num">20</span> | ICE</div>
+<div class="server-option" onclick="selectServer('21 | CHILLI')"><span class="num">21</span> | CHILLI</div>
+<div class="server-option" onclick="selectServer('22 | CHOCO')"><span class="num">22</span> | CHOCO</div>
+<div class="server-option" onclick="selectServer('23 | MOSCOW')"><span class="num">23</span> | MOSCOW</div>
+<div class="server-option" onclick="selectServer('24 | SPB')"><span class="num">24</span> | SPB</div>
+<div class="server-option" onclick="selectServer('25 | UFA')"><span class="num">25</span> | UFA</div>
+<div class="server-option" onclick="selectServer('26 | SOCHI')"><span class="num">26</span> | SOCHI</div>
+<div class="server-option" onclick="selectServer('27 | KAZAN')"><span class="num">27</span> | KAZAN</div>
+<div class="server-option" onclick="selectServer('28 | SAMARA')"><span class="num">28</span> | SAMARA</div>
+<div class="server-option" onclick="selectServer('29 | ROSTOV')"><span class="num">29</span> | ROSTOV</div>
+<div class="server-option" onclick="selectServer('30 | ANAPA')"><span class="num">30</span> | ANAPA</div>
+<div class="server-option" onclick="selectServer('31 | EKB')"><span class="num">31</span> | EKB</div>
+<div class="server-option" onclick="selectServer('32 | KRASNODAR')"><span class="num">32</span> | KRASNODAR</div>
+<div class="server-option" onclick="selectServer('33 | ARZAMAS')"><span class="num">33</span> | ARZAMAS</div>
+<div class="server-option" onclick="selectServer('34 | NOVOSIB')"><span class="num">34</span> | NOVOSIB</div>
+<div class="server-option" onclick="selectServer('35 | GROZNY')"><span class="num">35</span> | GROZNY</div>
+<div class="server-option" onclick="selectServer('36 | SARATOV')"><span class="num">36</span> | SARATOV</div>
+<div class="server-option" onclick="selectServer('37 | OMSK')"><span class="num">37</span> | OMSK</div>
+<div class="server-option" onclick="selectServer('38 | IRKUTSK')"><span class="num">38</span> | IRKUTSK</div>
+<div class="server-option" onclick="selectServer('39 | VOLGOGRAD')"><span class="num">39</span> | VOLGOGRAD</div>
+<div class="server-option" onclick="selectServer('40 | VORONEZH')"><span class="num">40</span> | VORONEZH</div>
+<div class="server-option" onclick="selectServer('41 | BELGOROD')"><span class="num">41</span> | BELGOROD</div>
+<div class="server-option" onclick="selectServer('42 | MAKHACHKALA')"><span class="num">42</span> | MAKHACHKALA</div>
+<div class="server-option" onclick="selectServer('43 | VLADIKAVKAZ')"><span class="num">43</span> | VLADIKAVKAZ</div>
+<div class="server-option" onclick="selectServer('44 | VLADIVOSTOK')"><span class="num">44</span> | VLADIVOSTOK</div>
+<div class="server-option" onclick="selectServer('45 | KALININGRAD')"><span class="num">45</span> | KALININGRAD</div>
+<div class="server-option" onclick="selectServer('46 | CHELYABINSK')"><span class="num">46</span> | CHELYABINSK</div>
+<div class="server-option" onclick="selectServer('47 | KRASNOYARSK')"><span class="num">47</span> | KRASNOYARSK</div>
+<div class="server-option" onclick="selectServer('48 | CHEBOKSARY')"><span class="num">48</span> | CHEBOKSARY</div>
+<div class="server-option" onclick="selectServer('49 | KHABAROVSK')"><span class="num">49</span> | KHABAROVSK</div>
+<div class="server-option" onclick="selectServer('50 | PERM')"><span class="num">50</span> | PERM</div>
+<div class="server-option" onclick="selectServer('51 | TULA')"><span class="num">51</span> | TULA</div>
+<div class="server-option" onclick="selectServer('52 | RYAZAN')"><span class="num">52</span> | RYAZAN</div>
+<div class="server-option" onclick="selectServer('53 | MURMANSK')"><span class="num">53</span> | MURMANSK</div>
+<div class="server-option" onclick="selectServer('54 | PENZA')"><span class="num">54</span> | PENZA</div>
+<div class="server-option" onclick="selectServer('55 | KURSK')"><span class="num">55</span> | KURSK</div>
+<div class="server-option" onclick="selectServer('56 | ARKHANGELSK')"><span class="num">56</span> | ARKHANGELSK</div>
+<div class="server-option" onclick="selectServer('57 | ORENBURG')"><span class="num">57</span> | ORENBURG</div>
+<div class="server-option" onclick="selectServer('58 | KIROV')"><span class="num">58</span> | KIROV</div>
+<div class="server-option" onclick="selectServer('59 | KEMEROVO')"><span class="num">59</span> | KEMEROVO</div>
+<div class="server-option" onclick="selectServer('60 | TYUMEN')"><span class="num">60</span> | TYUMEN</div>
+<div class="server-option" onclick="selectServer('61 | TOLYATTI')"><span class="num">61</span> | TOLYATTI</div>
+<div class="server-option" onclick="selectServer('62 | IVANOVO')"><span class="num">62</span> | IVANOVO</div>
+<div class="server-option" onclick="selectServer('63 | STAVROPOL')"><span class="num">63</span> | STAVROPOL</div>
+<div class="server-option" onclick="selectServer('64 | SMOLENSK')"><span class="num">64</span> | SMOLENSK</div>
+<div class="server-option" onclick="selectServer('65 | PSKOV')"><span class="num">65</span> | PSKOV</div>
+<div class="server-option" onclick="selectServer('66 | BRYANSK')"><span class="num">66</span> | BRYANSK</div>
+<div class="server-option" onclick="selectServer('67 | OREL')"><span class="num">67</span> | OREL</div>
+<div class="server-option" onclick="selectServer('68 | YAROSLAVL')"><span class="num">68</span> | YAROSLAVL</div>
+<div class="server-option" onclick="selectServer('69 | BARNAUL')"><span class="num">69</span> | BARNAUL</div>
+<div class="server-option" onclick="selectServer('70 | LIPETSK')"><span class="num">70</span> | LIPETSK</div>
+<div class="server-option" onclick="selectServer('71 | ULYANOVSK')"><span class="num">71</span> | ULYANOVSK</div>
+<div class="server-option" onclick="selectServer('72 | YAKUTSK')"><span class="num">72</span> | YAKUTSK</div>
+<div class="server-option" onclick="selectServer('73 | TAMBOV')"><span class="num">73</span> | TAMBOV</div>
+<div class="server-option" onclick="selectServer('74 | BRATSK')"><span class="num">74</span> | BRATSK</div>
+<div class="server-option" onclick="selectServer('75 | ASTRAKHAN')"><span class="num">75</span> | ASTRAKHAN</div>
+<div class="server-option" onclick="selectServer('76 | CHITA')"><span class="num">76</span> | CHITA</div>
+<div class="server-option" onclick="selectServer('77 | KOSTROMA')"><span class="num">77</span> | KOSTROMA</div>
+<div class="server-option" onclick="selectServer('78 | VLADIMIR')"><span class="num">78</span> | VLADIMIR</div>
+<div class="server-option" onclick="selectServer('79 | KALUGA')"><span class="num">79</span> | KALUGA</div>
+<div class="server-option" onclick="selectServer('80 | NOVGOROD')"><span class="num">80</span> | NOVGOROD</div>
+<div class="server-option" onclick="selectServer('81 | TAGANROG')"><span class="num">81</span> | TAGANROG</div>
+<div class="server-option" onclick="selectServer('82 | VOLOGDA')"><span class="num">82</span> | VOLOGDA</div>
+<div class="server-option" onclick="selectServer('83 | TVER')"><span class="num">83</span> | TVER</div>
+<div class="server-option" onclick="selectServer('84 | TOMSK')"><span class="num">84</span> | TOMSK</div>
+<div class="server-option" onclick="selectServer('85 | IZHEVSK')"><span class="num">85</span> | IZHEVSK</div>
+<div class="server-option" onclick="selectServer('86 | SURGUT')"><span class="num">86</span> | SURGUT</div>
+<div class="server-option" onclick="selectServer('87 | PODOLSK')"><span class="num">87</span> | PODOLSK</div>
+<div class="server-option" onclick="selectServer('88 | MAGADAN')"><span class="num">88</span> | MAGADAN</div>
+<div class="server-option" onclick="selectServer('89 | CHEREPOVETS')"><span class="num">89</span> | CHEREPOVETS</div>
+<div class="server-option" onclick="selectServer('90 | NORILSK')"><span class="num">90</span> | NORILSK</div>
+<div class="server-option" onclick="selectServer('91 | ASTANA')"><span class="num">91</span> | ASTANA</div>
+<div class="server-option" onclick="selectServer('92 | TASHKENT')"><span class="num">92</span> | TASHKENT</div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
